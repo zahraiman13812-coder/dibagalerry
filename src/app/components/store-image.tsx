@@ -65,7 +65,7 @@ type Props = Omit<ComponentProps<typeof Image>, 'src' | 'width' | 'height' | 'fi
   sizes?: string;
 };
 
-export default function StoreImage({src, sizes = '(max-width: 640px) 50vw, 320px', style, ...props}: Props) {
+export default function StoreImage({src, alt, sizes = '(max-width: 640px) 50vw, 320px', style, ...props}: Props) {
   const [width, height] = dimensions[src] ?? [800, 1000];
-  return <Image {...props} src={src} width={width} height={height} sizes={sizes} style={style} />;
+  return <Image {...props} alt={alt} src={src} width={width} height={height} sizes={sizes} style={style} />;
 }
