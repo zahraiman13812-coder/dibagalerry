@@ -1,0 +1,3 @@
+export const cats=[["kat", "کت", "kat.webp"], ["sneakers", "کتونی", "sneakers.webp"], ["winter", "لباس زمستانی", "winter.webp"], ["jeans", "شلوار جین", "jeans.webp"], ["fabric-pants", "شلوار پارچه‌ای", "fabric-pants.webp"], ["shomiz", "شومیز", "shomiz.webp"], ["set", "ست", "set.webp"]];
+export const defaultProducts=cats.flatMap((c,i)=>[0,1].map((v)=>({id:`${c[0]}-${v+1}`,cat:c[0],name:`${c[1]} ${v?'مدل کلاسیک':'مدل ویژه دیبارژ'}`,image:`/images/categories/${c[2]}`,price: (i<2? 2490000:1190000)+v*350000+(i+1)*30000,old:v===0,desc:'طراحی شیک و کاربردی برای استایل روزمره و رسمی. تصویر و مشخصات این محصول نمایشی است.'})));
+export type CatalogProduct=typeof defaultProducts[number];

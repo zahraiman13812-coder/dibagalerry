@@ -1,0 +1,2 @@
+import type {MetadataRoute} from 'next';import {cats,defaultProducts} from './lib/catalog';
+export default function sitemap():MetadataRoute.Sitemap{const base=process.env.SITE_URL;if(!base)return [];return ['/','/shop','/about','/contact','/faq','/shipping','/returns','/privacy','/terms','/size-guide','/wholesale',...cats.map(c=>`/category/${c[0]}`),...defaultProducts.map(p=>`/product/${p.id}`)].map(path=>({url:new URL(path,base).href}));}
