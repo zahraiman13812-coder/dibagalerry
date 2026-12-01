@@ -1,3 +1,5 @@
+'use client';
+import {useSiteContent} from './site-content';
 import Image from 'next/image';
 import type { ComponentProps } from 'react';
 
@@ -66,6 +68,9 @@ type Props = Omit<ComponentProps<typeof Image>, 'src' | 'width' | 'height' | 'fi
 };
 
 export default function StoreImage({src, alt, sizes = '(max-width: 640px) 50vw, 320px', style, ...props}: Props) {
-  const [width, height] = dimensions[src] ?? [800, 1000];
-  return <Image {...props} alt={alt} src={src} width={width} height={height} sizes={sizes} style={style} />;
+  const {content}=useSiteContent();
+  const replacement=content.images[src];
+  const actual=replacement&&/^\/(?!\/)[^\s\\]+$/.test(replacement)?replacement:src;
+  const [width, height] = dimensions[actual] ?? [800, 1000];
+  return <Image {...props} alt={alt} src={actual} width={width} height={height} sizes={sizes} style={style} />;
 }
